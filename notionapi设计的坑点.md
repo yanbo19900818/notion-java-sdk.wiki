@@ -1,0 +1,35 @@
+notion-api的设计者属实有点脑血栓
+属性不同类型的差异化字段，按照逻辑应该平铺在通用字段同一层：
+```
+ "Tags":{
+            "id":"YQ~Y",
+            "name":"Tags",
+            "type":"multi_select",
+                "options":[
+                    {
+                        "id":"3f475fd1-6ca3-4440-98b2-5c7f2830a655",
+                        "name":"book",
+                        "color":"brown"
+                    }
+                ]
+            
+        }
+```
+但是实际上是class里多一个字段，这个字段包装所有差异化字段
+```
+        "Tags":{
+            "id":"YQ~Y",
+            "name":"Tags",
+            "type":"multi_select",
+            "multi_select":{
+                "options":[
+                    {
+                        "id":"3f475fd1-6ca3-4440-98b2-5c7f2830a655",
+                        "name":"book",
+                        "color":"brown"
+                    }
+                ]
+            }
+        }
+```
+这样从继承变成了组合。。。。。。
