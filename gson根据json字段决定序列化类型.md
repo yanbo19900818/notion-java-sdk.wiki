@@ -22,3 +22,10 @@ public class NotionParentDeserializer implements JsonDeserializer<NotionParent> 
     }
 }
 ```
+
+然后在gson对象创建的时候注册
+```        
+        GsonBuilder gsonBuilder = new GsonBuilder();
+        gsonBuilder.registerTypeAdapter(NotionParent.class, new NotionParentDeserializer());
+
+```
